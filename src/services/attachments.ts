@@ -1,7 +1,6 @@
 const API_BASE_URL =
     process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:3001/api";
 
-// ── Types ──────────────────────────────────────────────────────────────
 
 export interface UploadUrlResponse {
     key: string;
@@ -30,7 +29,6 @@ export interface RegisteredAttachment {
     mimeType: string;
 }
 
-// ── Step 1: Request a signed upload URL ────────────────────────────────
 
 export async function getUploadUrl(): Promise<UploadUrlResponse> {
     const res = await fetch(`${API_BASE_URL}/attachments/upload-url`, {
@@ -45,7 +43,6 @@ export async function getUploadUrl(): Promise<UploadUrlResponse> {
     return res.json();
 }
 
-// ── Step 2: Upload file to the signed URL (XMLHttpRequest for progress) ─
 
 export function uploadFileToSignedUrl(
     signedUrl: string,
@@ -88,7 +85,6 @@ export function uploadFileToSignedUrl(
     });
 }
 
-// ── Step 3: Register the attachment ────────────────────────────────────
 
 export async function registerAttachment(
     metadata: AttachmentMetadata

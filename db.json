@@ -150,6 +150,28 @@
         "liveTransfer": true
       },
       "id": 1
+    },
+    {
+      "name": "Ahmed Mosaad",
+      "description": "descriptions",
+      "callType": "inbound",
+      "language": "fr",
+      "voice": "echo",
+      "prompt": "sales",
+      "model": "standard",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "",
+      "serviceDescription": "",
+      "attachments": [
+        "2"
+      ],
+      "tools": {
+        "allowHangUp": false,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "id": 2
     }
   ],
   "attachments": [
@@ -159,6 +181,13 @@
       "fileSize": 5407,
       "mimeType": "application/pdf",
       "id": 1
+    },
+    {
+      "key": "4e6c843a-3f43-4758-9ee8-d03120cb19ab",
+      "fileName": "all-articles.csv",
+      "fileSize": 95,
+      "mimeType": "text/csv",
+      "id": 2
     }
   ]
 }
