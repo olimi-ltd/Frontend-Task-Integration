@@ -1,35 +1,326 @@
 {
   "languages": [
-    { "id": "en", "name": "English", "code": "en" },
-    { "id": "ar", "name": "Arabic", "code": "ar" },
-    { "id": "fr", "name": "French", "code": "fr" },
-    { "id": "es", "name": "Spanish", "code": "es" },
-    { "id": "de", "name": "German", "code": "de" },
-    { "id": "it", "name": "Italian", "code": "it" },
-    { "id": "pt", "name": "Portuguese", "code": "pt" },
-    { "id": "zh", "name": "Chinese", "code": "zh" },
-    { "id": "ja", "name": "Japanese", "code": "ja" },
-    { "id": "ko", "name": "Korean", "code": "ko" }
+    {
+      "id": "en",
+      "name": "English",
+      "code": "en"
+    },
+    {
+      "id": "ar",
+      "name": "Arabic",
+      "code": "ar"
+    },
+    {
+      "id": "fr",
+      "name": "French",
+      "code": "fr"
+    },
+    {
+      "id": "es",
+      "name": "Spanish",
+      "code": "es"
+    },
+    {
+      "id": "de",
+      "name": "German",
+      "code": "de"
+    },
+    {
+      "id": "it",
+      "name": "Italian",
+      "code": "it"
+    },
+    {
+      "id": "pt",
+      "name": "Portuguese",
+      "code": "pt"
+    },
+    {
+      "id": "zh",
+      "name": "Chinese",
+      "code": "zh"
+    },
+    {
+      "id": "ja",
+      "name": "Japanese",
+      "code": "ja"
+    },
+    {
+      "id": "ko",
+      "name": "Korean",
+      "code": "ko"
+    }
   ],
   "voices": [
-    { "id": "alloy", "name": "Alloy", "tag": "Premium", "language": "en" },
-    { "id": "echo", "name": "Echo", "tag": "Standard", "language": "en" },
-    { "id": "fable", "name": "Fable", "tag": "Premium", "language": "en" },
-    { "id": "onyx", "name": "Onyx", "tag": "Standard", "language": "en" },
-    { "id": "nova", "name": "Nova", "tag": "Premium", "language": "en" },
-    { "id": "shimmer", "name": "Shimmer", "tag": "Standard", "language": "en" }
+    {
+      "id": "alloy",
+      "name": "Alloy",
+      "tag": "Premium",
+      "language": "en"
+    },
+    {
+      "id": "echo",
+      "name": "Echo",
+      "tag": "Standard",
+      "language": "en"
+    },
+    {
+      "id": "fable",
+      "name": "Fable",
+      "tag": "Premium",
+      "language": "en"
+    },
+    {
+      "id": "onyx",
+      "name": "Onyx",
+      "tag": "Standard",
+      "language": "en"
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "tag": "Premium",
+      "language": "en"
+    },
+    {
+      "id": "shimmer",
+      "name": "Shimmer",
+      "tag": "Standard",
+      "language": "en"
+    }
   ],
   "prompts": [
-    { "id": "default", "name": "Default Prompt", "description": "General-purpose prompt" },
-    { "id": "sales", "name": "Sales Prompt", "description": "Optimized for sales" },
-    { "id": "support", "name": "Support Prompt", "description": "Optimized for support" },
-    { "id": "custom", "name": "Custom Prompt", "description": "Build your own" }
+    {
+      "id": "default",
+      "name": "Default Prompt",
+      "description": "General-purpose prompt"
+    },
+    {
+      "id": "sales",
+      "name": "Sales Prompt",
+      "description": "Optimized for sales"
+    },
+    {
+      "id": "support",
+      "name": "Support Prompt",
+      "description": "Optimized for support"
+    },
+    {
+      "id": "custom",
+      "name": "Custom Prompt",
+      "description": "Build your own"
+    }
   ],
   "models": [
-    { "id": "pro", "name": "Pro", "description": "Highest quality, lowest latency" },
-    { "id": "standard", "name": "Standard", "description": "Balanced quality and cost" },
-    { "id": "flex", "name": "Flex", "description": "Cost-effective for high volume" }
+    {
+      "id": "pro",
+      "name": "Pro",
+      "description": "Highest quality, lowest latency"
+    },
+    {
+      "id": "standard",
+      "name": "Standard",
+      "description": "Balanced quality and cost"
+    },
+    {
+      "id": "flex",
+      "name": "Flex",
+      "description": "Cost-effective for high volume"
+    }
   ],
-  "agents": [],
-  "attachments": []
+  "agents": [
+    {
+      "name": "menna",
+      "description": "ndndnd",
+      "callType": "inbound",
+      "language": "fr",
+      "voice": "fable",
+      "prompt": "sales",
+      "model": "flex",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "ndndndn",
+      "serviceDescription": "dj dnd ",
+      "attachments": [
+        9
+      ],
+      "tools": {
+        "allowHangUp": true,
+        "allowCallback": true,
+        "liveTransfer": true
+      },
+      "id": 1
+    },
+    {
+      "name": "menna",
+      "description": "",
+      "callType": "inbound",
+      "language": "fr",
+      "voice": "echo",
+      "prompt": "sales",
+      "model": "standard",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "",
+      "serviceDescription": "",
+      "attachments": [],
+      "tools": {
+        "allowHangUp": true,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "id": 2
+    },
+    {
+      "name": "menna",
+      "description": "ndndnd",
+      "callType": "outbound",
+      "language": "fr",
+      "voice": "fable",
+      "prompt": "support",
+      "model": "standard",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "",
+      "serviceDescription": "",
+      "attachments": [
+        10,
+        11
+      ],
+      "tools": {
+        "allowHangUp": true,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "id": 3
+    },
+    {
+      "name": "menna",
+      "description": "تهنت",
+      "callType": "outbound",
+      "language": "fr",
+      "voice": "fable",
+      "prompt": "support",
+      "model": "flex",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "",
+      "serviceDescription": "",
+      "attachments": [
+        12
+      ],
+      "tools": {
+        "allowHangUp": true,
+        "allowCallback": true,
+        "liveTransfer": true
+      },
+      "id": 4
+    },
+    {
+      "name": "menna",
+      "description": "",
+      "callType": "outbound",
+      "language": "ar",
+      "voice": "echo",
+      "prompt": "support",
+      "model": "standard",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "",
+      "serviceDescription": "",
+      "attachments": [],
+      "tools": {
+        "allowHangUp": true,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "id": 5
+    }
+  ],
+  "attachments": [
+    {
+      "key": "41a5fd1d-b735-4bbd-a377-1d257b4f698b",
+      "fileName": "MennaAhmed_FrontendDevloper.pdf",
+      "fileSize": 49588,
+      "mimeType": "application/pdf",
+      "id": 1
+    },
+    {
+      "key": "a9c46812-0237-4b70-ab05-13c0f2e8b10f",
+      "fileName": "shopify summury.docx",
+      "fileSize": 25965,
+      "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "id": 2
+    },
+    {
+      "key": "9cd55683-df48-4b0f-9efa-2ae4609b1fb1",
+      "fileName": "MennaAhmed_FrontendDevloper.pdf",
+      "fileSize": 49588,
+      "mimeType": "application/pdf",
+      "id": 3
+    },
+    {
+      "key": "c618888a-31c2-4d7e-b11b-c80d07c8f125",
+      "fileName": "Menna_Ahmed_CV (5).pdf",
+      "fileSize": 49588,
+      "mimeType": "application/pdf",
+      "id": 4
+    },
+    {
+      "key": "8774a114-990e-467a-ada9-6cd8d3174660",
+      "fileName": "MennaAhmed_FrontendDevloper.pdf",
+      "fileSize": 49588,
+      "mimeType": "application/pdf",
+      "id": 5
+    },
+    {
+      "key": "e055a8e0-4bb9-445a-82ed-6b7644691245",
+      "fileName": "Menna_Ahmed_CV (4).pdf",
+      "fileSize": 49416,
+      "mimeType": "application/pdf",
+      "id": 6
+    },
+    {
+      "key": "a05a56ac-3b94-4e8b-803e-7202f541d9da",
+      "fileName": "Menna_Ahmed Front-End Developer.pdf",
+      "fileSize": 49515,
+      "mimeType": "application/pdf",
+      "id": 7
+    },
+    {
+      "key": "d3a5a98c-c6f5-4671-a423-d151c83fe2e6",
+      "fileName": "Mon - Module 5 - Session 18.xlsx",
+      "fileSize": 49108,
+      "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "id": 8
+    },
+    {
+      "key": "d6d8ed35-1c4a-49b7-9aa9-d64d5c35df37",
+      "fileName": "shopify summury.docx",
+      "fileSize": 25965,
+      "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "id": 9
+    },
+    {
+      "key": "7439e346-9f0f-4a67-9547-cab99a526395",
+      "fileName": "Menna_Ahmed_CV (4).pdf",
+      "fileSize": 49416,
+      "mimeType": "application/pdf",
+      "id": 10
+    },
+    {
+      "key": "087cf50f-2a8c-4c65-9ac6-cef363fc7d4e",
+      "fileName": "cover letter.docx",
+      "fileSize": 14280,
+      "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "id": 11
+    },
+    {
+      "key": "fe61664b-4269-4a0b-8731-ab8f55984aa4",
+      "fileName": "cover letter.docx",
+      "fileSize": 14280,
+      "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "id": 12
+    }
+  ]
 }
