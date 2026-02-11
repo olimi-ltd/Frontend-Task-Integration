@@ -268,6 +268,46 @@
         "liveTransfer": false
       },
       "id": 7
+    },
+    {
+      "name": "sales",
+      "description": "",
+      "callType": "outbound",
+      "language": "en",
+      "voice": "onyx",
+      "prompt": "sales",
+      "model": "standard",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "",
+      "serviceDescription": "",
+      "attachments": [],
+      "tools": {
+        "allowHangUp": true,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "id": 8
+    },
+    {
+      "name": "sales",
+      "description": "sales agent",
+      "callType": "outbound",
+      "language": "es",
+      "voice": "echo",
+      "prompt": "sales",
+      "model": "standard",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "",
+      "serviceDescription": "",
+      "attachments": [],
+      "tools": {
+        "allowHangUp": true,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "id": 9
     }
   ],
   "attachments": [
@@ -288,6 +328,12 @@
     },
     {
       "id": 6
+    },
+    {
+      "id": 7
+    },
+    {
+      "id": 8
     }
   ]
 }

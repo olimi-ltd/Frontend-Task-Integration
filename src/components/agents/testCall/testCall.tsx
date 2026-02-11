@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
 import { Phone } from "lucide-react";
+import { PhoneInput } from "@/components/ui/phone-input";
 import { testCall } from "@/lib/api";
 
 interface TestCallProps {
@@ -27,11 +28,8 @@ export function TestCall({ agentId, handleSaveAgent, isFormValid, isSaving, show
   const handleStartTestCall = async () => {
     if (!agentId || !phone) return;
 
-    // Check if there are unsaved changes
     const hasUnsavedChanges = !isFormValid || isSaving;
-
     if (hasUnsavedChanges) {
-      // Auto-save first
       await handleSaveAgent();
     }
 
@@ -46,7 +44,7 @@ export function TestCall({ agentId, handleSaveAgent, isFormValid, isSaving, show
         phoneNumber: phone,
       };
 
-      await testCall(agentId, testCallData);
+      await testCall(agentId, testCallData); // POST request to /api/agents/:id/test-call
 
       setTestCallStatus("Test call initiated successfully!");
       showToast("Test call started - Check your phone for the incoming call.");
@@ -61,17 +59,29 @@ export function TestCall({ agentId, handleSaveAgent, isFormValid, isSaving, show
 
   return (
     <div className="space-y-4">
+      {/* First & Last Name */}
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-2">
           <Label htmlFor="test-first-name">First Name</Label>
-          <Input id="test-first-name" placeholder="John" value={firstName} onChange={(e) => setFirstName(e.target.value)} />
+          <Input
+            id="test-first-name"
+            placeholder="John"
+            value={firstName}
+            onChange={(e) => setFirstName(e.target.value)}
+          />
         </div>
         <div className="space-y-2">
           <Label htmlFor="test-last-name">Last Name</Label>
-          <Input id="test-last-name" placeholder="Doe" value={lastName} onChange={(e) => setLastName(e.target.value)} />
+          <Input
+            id="test-last-name"
+            placeholder="Doe"
+            value={lastName}
+            onChange={(e) => setLastName(e.target.value)}
+          />
         </div>
       </div>
 
+      {/* Gender */}
       <div className="space-y-2">
         <Label>Gender</Label>
         <Select value={gender} onValueChange={setGender}>
@@ -85,11 +95,20 @@ export function TestCall({ agentId, handleSaveAgent, isFormValid, isSaving, show
         </Select>
       </div>
 
+      {/* Phone Input with Country Selection */}
       <div className="space-y-2">
-        <Label htmlFor="test-phone">Phone Number <span className="text-destructive">*</span></Label>
-        <Input id="test-phone" placeholder="+201234567890" value={phone} onChange={(e) => setPhone(e.target.value)} />
+        <Label htmlFor="test-phone">
+          Phone Number <span className="text-destructive">*</span>
+        </Label>
+        <PhoneInput
+          defaultCountry="EG"       // choose you country
+          value={phone}
+          onChange={setPhone}
+          placeholder="Enter phone number"
+        />
       </div>
 
+      {/* Start Test Call Button */}
       <Button
         className="w-full"
         onClick={handleStartTestCall}
@@ -99,6 +118,7 @@ export function TestCall({ agentId, handleSaveAgent, isFormValid, isSaving, show
         {isTestCallLoading ? "Starting..." : "Start Test Call"}
       </Button>
 
+      {/* Test Call Status */}
       {testCallStatus && (
         <p className="text-sm text-muted-foreground mt-2">
           {testCallStatus}
