@@ -1,128 +1,23 @@
 "use client";
 
-import { useState, useRef, useCallback } from "react";
-import {
-  ChevronDown,
-  Upload,
-  X,
-  FileText,
-  Phone,
-} from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { useState, useRef, useCallback, useEffect } from "react";
+import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { PhoneInput } from "@/components/ui/phone-input";
-import { Textarea } from "@/components/ui/textarea";
-import { Slider } from "@/components/ui/slider";
-import { Separator } from "@/components/ui/separator";
-import { Switch } from "@/components/ui/switch";
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-  FieldTitle,
-} from "@/components/ui/field";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { getAll, api } from "@/lib/api";
+import { uploadFile, type UploadProgress } from "@/lib/upload";
+import { toast } from "sonner";
+import type { Language, Voice, Prompt, Model } from "@/types/api";
+import type {
+  UploadedFile,
+  UploadStatus,
+  AgentFormInitialData,
+} from "@/types/agent";
 
-interface UploadedFile {
-  name: string;
-  size: number;
-  file: File;
-}
-
-function formatFileSize(bytes: number): string {
-  if (bytes < 1024) return bytes + " B";
-  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
-  return (bytes / (1024 * 1024)).toFixed(1) + " MB";
-}
-
-function CollapsibleSection({
-  title,
-  description,
-  badge,
-  defaultOpen = false,
-  children,
-}: {
-  title: string;
-  description: string;
-  badge?: number;
-  defaultOpen?: boolean;
-  children: React.ReactNode;
-}) {
-  const [open, setOpen] = useState(defaultOpen);
-
-  return (
-    <Collapsible open={open} onOpenChange={setOpen}>
-      <Card>
-        <CollapsibleTrigger asChild>
-          <CardHeader className="cursor-pointer select-none">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div>
-                  <CardTitle className="text-base">{title}</CardTitle>
-                  <CardDescription className="mt-1">
-                    {description}
-                  </CardDescription>
-                </div>
-              </div>
-              <div className="flex items-center gap-2">
-                {badge !== undefined && badge > 0 && (
-                  <Badge variant="destructive">
-                    {badge} required
-                  </Badge>
-                )}
-                <ChevronDown
-                  className={`h-5 w-5 text-muted-foreground transition-transform duration-200 ${
-                    open ? "rotate-180" : ""
-                  }`}
-                />
-              </div>
-            </div>
-          </CardHeader>
-        </CollapsibleTrigger>
-        <CollapsibleContent>
-          <Separator />
-          <CardContent className="pt-6">{children}</CardContent>
-        </CollapsibleContent>
-      </Card>
-    </Collapsible>
-  );
-}
-
-export interface AgentFormInitialData {
-  agentName?: string;
-  description?: string;
-  callType?: string;
-  language?: string;
-  voice?: string;
-  prompt?: string;
-  model?: string;
-  latency?: number;
-  speed?: number;
-  callScript?: string;
-  serviceDescription?: string;
-}
+import { BasicSettings } from "./form-sections/basic-settings";
+import { ScriptAndDescription } from "./form-sections/script-and-description";
+import { ReferenceFiles } from "./form-sections/reference-files";
+import { AgentTools } from "./form-sections/agent-tools";
+import { TestCallPanel } from "./form-sections/test-call-panel";
 
 interface AgentFormProps {
   mode: "create" | "edit";
@@ -139,29 +34,168 @@ export function AgentForm({ mode, initialData }: AgentFormProps) {
   const [model, setModel] = useState(initialData?.model ?? "");
   const [latency, setLatency] = useState([initialData?.latency ?? 0.5]);
   const [speed, setSpeed] = useState([initialData?.speed ?? 110]);
-  const [description, setDescription] = useState(initialData?.description ?? "");
+  const [description, setDescription] = useState(
+    initialData?.description ?? "",
+  );
 
   // Call Script
   const [callScript, setCallScript] = useState(initialData?.callScript ?? "");
 
   // Service/Product Description
-  const [serviceDescription, setServiceDescription] = useState(initialData?.serviceDescription ?? "");
+  const [serviceDescription, setServiceDescription] = useState(
+    initialData?.serviceDescription ?? "",
+  );
 
   // Reference Data
   const [uploadedFiles, setUploadedFiles] = useState<UploadedFile[]>([]);
-  const [isDragging, setIsDragging] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
+  
   // Test Call
   const [testFirstName, setTestFirstName] = useState("");
   const [testLastName, setTestLastName] = useState("");
   const [testGender, setTestGender] = useState("");
   const [testPhone, setTestPhone] = useState("");
 
+  // Tools
+  const [allowHangUp, setAllowHangUp] = useState(false);
+  const [allowCallback, setAllowCallback] = useState(false);
+  const [liveTransfer, setLiveTransfer] = useState(false);
+
+  // Save state
+  const [agentId, setAgentId] = useState<string | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
+
+  // Test call state
+  const [isTestCalling, setIsTestCalling] = useState(false);
+
+  // Unsaved changes state
+  const [isDirty, setIsDirty] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  // Mark form as loaded on mount
+  useEffect(() => {
+    setIsLoaded(true);
+  }, []);
+
+  // Track changes to form fields
+  useEffect(() => {
+    if (isLoaded) {
+      setIsDirty(true);
+    }
+  }, [
+    agentName,
+    description,
+    callType,
+    language,
+    voice,
+    prompt,
+    model,
+    latency,
+    speed,
+    callScript,
+    serviceDescription,
+    uploadedFiles,
+    allowHangUp,
+    allowCallback,
+    liveTransfer,
+    isLoaded,
+  ]);
+
+  // Warn on unsaved changes
+  useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (isDirty) {
+        e.preventDefault();
+        e.returnValue = ""; // Required for Chrome
+      }
+    };
+
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+  }, [isDirty]);
+
   // Badge counts for required fields
-  const basicSettingsMissing = [agentName, callType, language, voice, prompt, model].filter(
-    (v) => !v
-  ).length;
+  const basicSettingsMissing = [
+    agentName,
+    callType,
+    language,
+    voice,
+    prompt,
+    model,
+  ].filter((v) => !v).length;
+
+  // Dropdown data from API
+  const [languages, setLanguages] = useState<Language[]>([]);
+  const [voices, setVoices] = useState<Voice[]>([]);
+  const [promptsList, setPromptsList] = useState<Prompt[]>([]);
+  const [modelsList, setModelsList] = useState<Model[]>([]);
+
+  const [loadingLists, setLoadingLists] = useState({
+    languages: false,
+    voices: false,
+    prompts: false,
+    models: false,
+  });
+
+  const [errorLists, setErrorLists] = useState({
+    languages: "",
+    voices: "",
+    prompts: "",
+    models: "",
+  });
+
+  useEffect(() => {
+    let mounted = true;
+
+    const fetchDropdownData = async () => {
+      setLoadingLists({
+        languages: true,
+        voices: true,
+        prompts: true,
+        models: true,
+      });
+      setErrorLists({ languages: "", voices: "", prompts: "", models: "" });
+
+      try {
+        const [langs, vs, ps, ms] = await Promise.all([
+          getAll<Language[]>("/languages"),
+          getAll<Voice[]>("/voices"),
+          getAll<Prompt[]>("/prompts"),
+          getAll<Model[]>("/models"),
+        ]);
+
+        if (mounted) {
+          setLanguages(langs);
+          setVoices(vs);
+          setPromptsList(ps);
+          setModelsList(ms);
+        }
+      } catch (error) {
+        if (mounted) {
+          setErrorLists({
+            languages: "Unable to load languages",
+            voices: "Unable to load voices",
+            prompts: "Unable to load prompts",
+            models: "Unable to load models",
+          });
+        }
+      } finally {
+        if (mounted) {
+          setLoadingLists({
+            languages: false,
+            voices: false,
+            prompts: false,
+            models: false,
+          });
+        }
+      }
+    };
+
+    fetchDropdownData();
+
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   // File upload handlers
   const ACCEPTED_TYPES = [
@@ -175,40 +209,278 @@ export function AgentForm({ mode, initialData }: AgentFormProps) {
   ];
 
   const handleFiles = useCallback(
-    (files: FileList | null) => {
+    async (files: FileList | null) => {
       if (!files) return;
       const newFiles: UploadedFile[] = [];
+
+      // Add files with pending status
       for (let i = 0; i < files.length; i++) {
         const file = files[i];
         const ext = "." + file.name.split(".").pop()?.toLowerCase();
         if (ACCEPTED_TYPES.includes(ext)) {
-          newFiles.push({ name: file.name, size: file.size, file });
+          newFiles.push({
+            name: file.name,
+            size: file.size,
+            file,
+            status: "pending",
+            progress: 0,
+          });
         }
       }
+
       setUploadedFiles((prev) => [...prev, ...newFiles]);
+
+      // Upload each file
+      for (let i = 0; i < newFiles.length; i++) {
+        const fileToUpload = newFiles[i];
+        const fileIndex = uploadedFiles.length + i;
+
+        // Update status to uploading
+        setUploadedFiles((prev) =>
+          prev.map((f, idx) =>
+            idx === fileIndex
+              ? { ...f, status: "uploading" as UploadStatus }
+              : f,
+          ),
+        );
+
+        try {
+          // Upload with progress tracking
+          const attachment = await uploadFile(
+            fileToUpload.file,
+            (progress: UploadProgress) => {
+              setUploadedFiles((prev) =>
+                prev.map((f, idx) =>
+                  idx === fileIndex
+                    ? { ...f, progress: progress.percentage }
+                    : f,
+                ),
+              );
+            },
+          );
+
+          // Update to success with attachment ID
+          setUploadedFiles((prev) =>
+            prev.map((f, idx) =>
+              idx === fileIndex
+                ? {
+                    ...f,
+                    status: "success" as UploadStatus,
+                    progress: 100,
+                    attachmentId: attachment.id,
+                  }
+                : f,
+            ),
+          );
+        } catch (error) {
+          // Update to error state
+          const errorMessage =
+            error instanceof Error ? error.message : "Upload failed";
+          setUploadedFiles((prev) =>
+            prev.map((f, idx) =>
+              idx === fileIndex
+                ? { ...f, status: "error" as UploadStatus, error: errorMessage }
+                : f,
+            ),
+          );
+        }
+      }
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    []
+    [uploadedFiles.length],
   );
 
   const removeFile = (index: number) => {
     setUploadedFiles((prev) => prev.filter((_, i) => i !== index));
   };
 
-  const handleDragOver = (e: React.DragEvent) => {
-    e.preventDefault();
-    setIsDragging(true);
+  const retryUpload = async (index: number) => {
+    const fileToRetry = uploadedFiles[index];
+    if (!fileToRetry) return;
+
+    // Reset to uploading state
+    setUploadedFiles((prev) =>
+      prev.map((f, idx) =>
+        idx === index
+          ? {
+              ...f,
+              status: "uploading" as UploadStatus,
+              progress: 0,
+              error: undefined,
+            }
+          : f,
+      ),
+    );
+
+    try {
+      const attachment = await uploadFile(
+        fileToRetry.file,
+        (progress: UploadProgress) => {
+          setUploadedFiles((prev) =>
+            prev.map((f, idx) =>
+              idx === index ? { ...f, progress: progress.percentage } : f,
+            ),
+          );
+        },
+      );
+
+      setUploadedFiles((prev) =>
+        prev.map((f, idx) =>
+          idx === index
+            ? {
+                ...f,
+                status: "success" as UploadStatus,
+                progress: 100,
+                attachmentId: attachment.id,
+              }
+            : f,
+        ),
+      );
+    } catch (error) {
+      const errorMessage =
+        error instanceof Error ? error.message : "Upload failed";
+      setUploadedFiles((prev) =>
+        prev.map((f, idx) =>
+          idx === index
+            ? { ...f, status: "error" as UploadStatus, error: errorMessage }
+            : f,
+        ),
+      );
+    }
   };
 
-  const handleDragLeave = (e: React.DragEvent) => {
-    e.preventDefault();
-    setIsDragging(false);
+  // Validation
+  const validateForm = (): string[] => {
+    const errors: string[] = [];
+
+    if (!agentName.trim()) errors.push("Agent name is required");
+    if (!callType) errors.push("Call type is required");
+    if (!language) errors.push("Language is required");
+    if (!voice) errors.push("Voice is required");
+    if (!prompt) errors.push("Prompt is required");
+    if (!model) errors.push("Model is required");
+
+    return errors;
   };
 
-  const handleDrop = (e: React.DragEvent) => {
-    e.preventDefault();
-    setIsDragging(false);
-    handleFiles(e.dataTransfer.files);
+  // Save handler
+  const handleSave = async () => {
+    // Validate
+    const errors = validateForm();
+    if (errors.length > 0) {
+      toast.error("Validation Error", {
+        description: errors.join(", "),
+      });
+      return null;
+    }
+
+    setIsSaving(true);
+
+    try {
+      // Collect form data
+      const agentData = {
+        name: agentName,
+        description,
+        callType,
+        language,
+        voice,
+        prompt,
+        model,
+        latency: latency[0],
+        speed: speed[0],
+        callScript,
+        serviceDescription,
+        attachments: uploadedFiles
+          .filter((f) => f.status === "success" && f.attachmentId)
+          .map((f) => f.attachmentId!),
+        tools: {
+          allowHangUp,
+          allowCallback,
+          liveTransfer,
+        },
+      };
+
+      let response;
+
+      if (agentId) {
+        // Update existing agent
+        response = await api.put(`/agents/${agentId}`, agentData);
+        toast.success("Agent updated successfully!");
+        setIsDirty(false); // Reset dirty state
+        return agentId;
+      } else {
+        // Create new agent
+        response = await api.post("/agents", agentData);
+        setAgentId(response.data.id);
+        toast.success("Agent created successfully!");
+        setIsDirty(false); // Reset dirty state
+        return response.data.id;
+      }
+    } catch (error) {
+      toast.error("Failed to save agent", {
+        description:
+          error instanceof Error ? error.message : "An error occurred",
+      });
+      return null;
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  // Test call handler
+  const handleTestCall = async () => {
+    // Validate all test call fields
+    const errors: string[] = [];
+
+    if (!testFirstName.trim()) errors.push("First name");
+    if (!testLastName.trim()) errors.push("Last name");
+    if (!testGender) errors.push("Gender");
+    if (!testPhone.trim()) errors.push("Phone number");
+
+    if (errors.length > 0) {
+      toast.error("Test call validation failed", {
+        description: `Required fields: ${errors.join(", ")}`,
+      });
+      return;
+    }
+
+    setIsTestCalling(true);
+
+    try {
+      let currentAgentId = agentId;
+
+      // Auto-save if no agent ID exists (new agent)
+      if (!currentAgentId) {
+        toast.info("Saving agent first...");
+        const savedId = await handleSave();
+
+        if (!savedId) {
+          toast.error("Please fix validation errors before making a test call");
+          return;
+        }
+
+        currentAgentId = savedId;
+      }
+
+      // Make test call
+      const response = await api.post(`/agents/${currentAgentId}/test-call`, {
+        firstName: testFirstName,
+        lastName: testLastName,
+        gender: testGender,
+        phoneNumber: testPhone,
+      });
+
+      // Show success with call details
+      toast.success("Test call initiated!", {
+        description: `Call ID: ${response.data.callId} | Status: ${response.data.status}`,
+      });
+    } catch (error) {
+      toast.error("Failed to initiate test call", {
+        description:
+          error instanceof Error ? error.message : "An error occurred",
+      });
+    } finally {
+      setIsTestCalling(false);
+    }
   };
 
   const heading = mode === "create" ? "Create Agent" : "Edit Agent";
@@ -218,396 +490,97 @@ export function AgentForm({ mode, initialData }: AgentFormProps) {
     <div className="flex flex-1 flex-col gap-6 p-6">
       <div className="flex items-center justify-between">
         <h1 className="text-3xl font-bold">{heading}</h1>
-        <Button>{saveLabel}</Button>
+        <Button onClick={handleSave} disabled={isSaving}>
+          {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+          {isSaving ? "Saving..." : saveLabel}
+        </Button>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column — Collapsible Sections */}
         <div className="lg:col-span-2 flex flex-col gap-4">
-          {/* Section 1: Basic Settings */}
-          <CollapsibleSection
-            title="Basic Settings"
-            description="Add some information about your agent to get started."
-            badge={basicSettingsMissing}
-            defaultOpen
-          >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="agent-name">
-                  Agent Name <span className="text-destructive">*</span>
-                </Label>
-                <Input
-                  id="agent-name"
-                  placeholder="e.g. Sales Assistant"
-                  value={agentName}
-                  onChange={(e) => setAgentName(e.target.value)}
-                />
-              </div>
+          <BasicSettings
+            agentName={agentName}
+            setAgentName={setAgentName}
+            description={description}
+            setDescription={setDescription}
+            callType={callType}
+            setCallType={setCallType}
+            language={language}
+            setLanguage={setLanguage}
+            voice={voice}
+            setVoice={setVoice}
+            prompt={prompt}
+            setPrompt={setPrompt}
+            model={model}
+            setModel={setModel}
+            latency={latency}
+            setLatency={setLatency}
+            speed={speed}
+            setSpeed={setSpeed}
+            languages={languages}
+            voices={voices}
+            prompts={promptsList}
+            models={modelsList}
+            loading={loadingLists}
+            errors={errorLists}
+            missingFieldsCount={basicSettingsMissing}
+          />
 
-              <div className="space-y-2">
-                <Label htmlFor="description">Description</Label>
-                <Input
-                  id="description"
-                  placeholder="Describe what this agent does..."
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
-                />
-              </div>
+          <ScriptAndDescription
+            callScript={callScript}
+            setCallScript={setCallScript}
+            serviceDescription={serviceDescription}
+            setServiceDescription={setServiceDescription}
+          />
 
-              <div className="space-y-2">
-                <Label>
-                  Call Type <span className="text-destructive">*</span>
-                </Label>
-                <Select value={callType} onValueChange={setCallType}>
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select call type" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="inbound">Inbound (Receive Calls)</SelectItem>
-                    <SelectItem value="outbound">Outbound (Make Calls)</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
+          <ReferenceFiles
+            uploadedFiles={uploadedFiles}
+            onFilesSelected={handleFiles}
+            onRemove={removeFile}
+            onRetry={retryUpload}
+          />
 
-              <div className="space-y-2">
-                <Label>
-                  Language <span className="text-destructive">*</span>
-                </Label>
-                <Select value={language} onValueChange={setLanguage}>
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select language" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="en">English</SelectItem>
-                    <SelectItem value="ar">Arabic</SelectItem>
-                    <SelectItem value="fr">French</SelectItem>
-                    <SelectItem value="es">Spanish</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="space-y-2">
-                <Label>
-                  Voice <span className="text-destructive">*</span>
-                </Label>
-                <Select value={voice} onValueChange={setVoice}>
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select voice" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="alloy">Alloy</SelectItem>
-                    <SelectItem value="echo">Echo</SelectItem>
-                    <SelectItem value="fable">Fable</SelectItem>
-                    <SelectItem value="onyx">Onyx</SelectItem>
-                    <SelectItem value="nova">Nova</SelectItem>
-                    <SelectItem value="shimmer">Shimmer</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="space-y-2">
-                <Label>
-                  Prompt <span className="text-destructive">*</span>
-                </Label>
-                <Select value={prompt} onValueChange={setPrompt}>
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select prompt" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="default">Default Prompt</SelectItem>
-                    <SelectItem value="sales">Sales Prompt</SelectItem>
-                    <SelectItem value="support">Support Prompt</SelectItem>
-                    <SelectItem value="custom">Custom Prompt</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="space-y-2">
-                <Label>
-                  Model <span className="text-destructive">*</span>
-                </Label>
-                <Select value={model} onValueChange={setModel}>
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select model" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="pro">Pro</SelectItem>
-                    <SelectItem value="standard">Standard</SelectItem>
-                    <SelectItem value="flex">Flex</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label>Latency ({latency[0].toFixed(1)}s)</Label>
-                  <Slider
-                    value={latency}
-                    onValueChange={setLatency}
-                    min={0.3}
-                    max={1}
-                    step={0.1}
-                  />
-                  <div className="flex justify-between text-xs text-muted-foreground">
-                    <span>0.3s</span>
-                    <span>1.0s</span>
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <Label>Speed ({speed[0]}%)</Label>
-                  <Slider
-                    value={speed}
-                    onValueChange={setSpeed}
-                    min={90}
-                    max={130}
-                    step={1}
-                  />
-                  <div className="flex justify-between text-xs text-muted-foreground">
-                    <span>90%</span>
-                    <span>130%</span>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </CollapsibleSection>
-
-          {/* Section 2: Call Script */}
-          <CollapsibleSection
-            title="Call Script"
-            description="What would you like the AI agent to say during the call?"
-          >
-            <div className="space-y-2">
-              <Textarea
-                placeholder="Write your call script here..."
-                value={callScript}
-                onChange={(e) => setCallScript(e.target.value)}
-                rows={6}
-                maxLength={20000}
-              />
-              <p className="text-xs text-muted-foreground text-right">
-                {callScript.length}/20000
-              </p>
-            </div>
-          </CollapsibleSection>
-
-          {/* Section 4: Service/Product Description */}
-          <CollapsibleSection
-            title="Service/Product Description"
-            description="Add a knowledge base about your service or product."
-          >
-            <div className="space-y-2">
-              <Textarea
-                placeholder="Describe your service or product..."
-                value={serviceDescription}
-                onChange={(e) => setServiceDescription(e.target.value)}
-                rows={6}
-                maxLength={20000}
-              />
-              <p className="text-xs text-muted-foreground text-right">
-                {serviceDescription.length}/20000
-              </p>
-            </div>
-          </CollapsibleSection>
-
-          {/* Section 5: Reference Data */}
-          <CollapsibleSection
-            title="Reference Data"
-            description="Enhance your agent's knowledge base with uploaded files."
-          >
-            <div className="space-y-4">
-              {/* Drop zone */}
-              <div
-                className={`relative rounded-lg border-2 border-dashed p-8 text-center transition-colors ${
-                  isDragging
-                    ? "border-primary bg-primary/5"
-                    : "border-muted-foreground/25"
-                }`}
-                onDragOver={handleDragOver}
-                onDragLeave={handleDragLeave}
-                onDrop={handleDrop}
-              >
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  className="hidden"
-                  multiple
-                  accept={ACCEPTED_TYPES.join(",")}
-                  onChange={(e) => handleFiles(e.target.files)}
-                />
-                <Upload className="mx-auto h-8 w-8 text-muted-foreground" />
-                <p className="mt-2 text-sm font-medium">
-                  Drag & drop files here, or{" "}
-                  <button
-                    type="button"
-                    className="text-primary underline"
-                    onClick={() => fileInputRef.current?.click()}
-                  >
-                    browse
-                  </button>
-                </p>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  Accepted: .pdf, .doc, .docx, .txt, .csv, .xlsx, .xls
-                </p>
-              </div>
-
-              {/* File list */}
-              {uploadedFiles.length > 0 ? (
-                <div className="space-y-2">
-                  {uploadedFiles.map((f, i) => (
-                    <div
-                      key={i}
-                      className="flex items-center justify-between rounded-md border px-3 py-2"
-                    >
-                      <div className="flex items-center gap-2 min-w-0">
-                        <FileText className="h-4 w-4 shrink-0 text-muted-foreground" />
-                        <span className="text-sm truncate">{f.name}</span>
-                        <span className="text-xs text-muted-foreground shrink-0">
-                          {formatFileSize(f.size)}
-                        </span>
-                      </div>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="h-7 w-7 shrink-0"
-                        onClick={() => removeFile(i)}
-                      >
-                        <X className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div className="flex flex-col items-center justify-center py-6 text-muted-foreground">
-                  <FileText className="h-10 w-10 mb-2" />
-                  <p className="text-sm">No Files Available</p>
-                </div>
-              )}
-            </div>
-          </CollapsibleSection>
-
-          {/* Section 6: Tools */}
-          <CollapsibleSection
-            title="Tools"
-            description="Tools that allow the AI agent to perform call-handling actions and manage session control."
-          >
-            <FieldGroup className="w-full">
-              <FieldLabel htmlFor="switch-hangup">
-                <Field orientation="horizontal" className="items-center">
-                  <FieldContent>
-                    <FieldTitle>Allow hang up</FieldTitle>
-                    <FieldDescription>
-                      Select if you would like to allow the agent to hang up the call
-                    </FieldDescription>
-                  </FieldContent>
-                  <Switch id="switch-hangup" />
-                </Field>
-              </FieldLabel>
-              <FieldLabel htmlFor="switch-callback">
-                <Field orientation="horizontal" className="items-center">
-                  <FieldContent>
-                    <FieldTitle>Allow callback</FieldTitle>
-                    <FieldDescription>
-                      Select if you would like to allow the agent to make callbacks
-                    </FieldDescription>
-                  </FieldContent>
-                  <Switch id="switch-callback" />
-                </Field>
-              </FieldLabel>
-              <FieldLabel htmlFor="switch-transfer">
-                <Field orientation="horizontal" className="items-center">
-                  <FieldContent>
-                    <FieldTitle>Live transfer</FieldTitle>
-                    <FieldDescription>
-                      Select if you want to transfer the call to a human agent
-                    </FieldDescription>
-                  </FieldContent>
-                  <Switch id="switch-transfer" />
-                </Field>
-              </FieldLabel>
-            </FieldGroup>
-          </CollapsibleSection>
-
+          <AgentTools
+            allowHangUp={allowHangUp}
+            setAllowHangUp={setAllowHangUp}
+            allowCallback={allowCallback}
+            setAllowCallback={setAllowCallback}
+            liveTransfer={liveTransfer}
+            setLiveTransfer={setLiveTransfer}
+          />
         </div>
 
-        {/* Right Column — Sticky Test Call Card */}
+        {/* Right Column — Test Call */}
         <div className="lg:col-span-1">
-          <div className="lg:sticky lg:top-6">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Phone className="h-5 w-5" />
-                  Test Call
-                </CardTitle>
-                <CardDescription>
-                  Make a test call to preview your agent. Each test call will
-                  deduct credits from your account.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="space-y-2">
-                      <Label htmlFor="test-first-name">First Name</Label>
-                      <Input
-                        id="test-first-name"
-                        placeholder="John"
-                        value={testFirstName}
-                        onChange={(e) => setTestFirstName(e.target.value)}
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="test-last-name">Last Name</Label>
-                      <Input
-                        id="test-last-name"
-                        placeholder="Doe"
-                        value={testLastName}
-                        onChange={(e) => setTestLastName(e.target.value)}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label>Gender</Label>
-                    <Select value={testGender} onValueChange={setTestGender}>
-                      <SelectTrigger className="w-full">
-                        <SelectValue placeholder="Select gender" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="male">Male</SelectItem>
-                        <SelectItem value="female">Female</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="test-phone">
-                      Phone Number <span className="text-destructive">*</span>
-                    </Label>
-                    <PhoneInput
-                      defaultCountry="EG"
-                      value={testPhone}
-                      onChange={(value) => setTestPhone(value)}
-                      placeholder="Enter phone number"
-                    />
-                  </div>
-
-                  <Button className="w-full">
-                    <Phone className="mr-2 h-4 w-4" />
-                    Start Test Call
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
+          <TestCallPanel
+            testFirstName={testFirstName}
+            setTestFirstName={setTestFirstName}
+            testLastName={testLastName}
+            setTestLastName={setTestLastName}
+            testGender={testGender}
+            setTestGender={setTestGender}
+            testPhone={testPhone}
+            setTestPhone={setTestPhone}
+            isTestCalling={isTestCalling}
+            onTestCall={handleTestCall}
+          />
+          <div className="mt-4 lg:hidden">
+            <Button onClick={handleSave} disabled={isSaving} className="w-full">
+              {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {isSaving ? "Saving..." : saveLabel}
+            </Button>
           </div>
         </div>
       </div>
-
+      
       {/* Sticky bottom save bar */}
       <div className="sticky bottom-0 -mx-6 -mb-6 border-t bg-background px-6 py-4">
-        <div className="flex justify-end">
-          <Button>{saveLabel}</Button>
+         <div className="flex justify-end">
+          <Button onClick={handleSave} disabled={isSaving}>
+            {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            {isSaving ? "Saving..." : saveLabel}
+          </Button>
         </div>
       </div>
     </div>
