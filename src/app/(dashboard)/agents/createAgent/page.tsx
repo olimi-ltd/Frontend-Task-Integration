@@ -1,7 +1,19 @@
-"use client";
+import { AgentForm } from "./_components/agent-form";
+import { getAgentFormData } from "./_actions/agent.actions";
 
-import { AgentForm } from "@/components/agents/agent-form";
+export default async function CreateAgentPage() {
+  const { languages, voices, prompts, models } = await getAgentFormData();
 
-export default function CreateAgentPage() {
-  return <AgentForm mode="create" />;
+
+
+  
+  return (
+    <AgentForm
+      mode="create"
+      languages={languages}
+      voices={voices}
+      prompts={prompts}
+      models={models}
+    />
+  );
 }
