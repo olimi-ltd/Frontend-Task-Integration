@@ -1,4 +1,4 @@
-const crypto = require("crypto");
+const crypto = require('crypto');
 
 module.exports = (req, res, next) => {
   // Enable CORS
@@ -31,12 +31,12 @@ module.exports = (req, res, next) => {
   }
 
   // POST /api/agents/:id/test-call — simulates initiating a test call
-  const testCallMatch = req.url.match(/^\/api\/agents\/([^/]+)\/test-call$/);
+  const testCallMatch = req.url.match(/^\/agents\/([^/]+)\/test-call$/);
   if (req.method === "POST" && testCallMatch) {
     const agentId = testCallMatch[1];
     return res.status(200).json({
       success: true,
-      callId: crypto.randomUUID(),
+      id: crypto.randomUUID(),
       agentId,
       status: "initiated",
     });

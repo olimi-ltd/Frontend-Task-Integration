@@ -5,5 +5,6 @@
   "/api/models": "/models",
   "/api/agents": "/agents",
   "/api/agents/:id": "/agents/:id",
+  "/api/agents/:id/test-call": "/agents/:id/test-call",
   "/api/attachments": "/attachments"
 }
