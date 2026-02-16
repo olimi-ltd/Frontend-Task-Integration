@@ -1,35 +1,702 @@
 {
   "languages": [
-    { "id": "en", "name": "English", "code": "en" },
-    { "id": "ar", "name": "Arabic", "code": "ar" },
-    { "id": "fr", "name": "French", "code": "fr" },
-    { "id": "es", "name": "Spanish", "code": "es" },
-    { "id": "de", "name": "German", "code": "de" },
-    { "id": "it", "name": "Italian", "code": "it" },
-    { "id": "pt", "name": "Portuguese", "code": "pt" },
-    { "id": "zh", "name": "Chinese", "code": "zh" },
-    { "id": "ja", "name": "Japanese", "code": "ja" },
-    { "id": "ko", "name": "Korean", "code": "ko" }
+    {
+      "id": "en",
+      "name": "English",
+      "code": "en"
+    },
+    {
+      "id": "ar",
+      "name": "Arabic",
+      "code": "ar"
+    },
+    {
+      "id": "fr",
+      "name": "French",
+      "code": "fr"
+    },
+    {
+      "id": "es",
+      "name": "Spanish",
+      "code": "es"
+    },
+    {
+      "id": "de",
+      "name": "German",
+      "code": "de"
+    },
+    {
+      "id": "it",
+      "name": "Italian",
+      "code": "it"
+    },
+    {
+      "id": "pt",
+      "name": "Portuguese",
+      "code": "pt"
+    },
+    {
+      "id": "zh",
+      "name": "Chinese",
+      "code": "zh"
+    },
+    {
+      "id": "ja",
+      "name": "Japanese",
+      "code": "ja"
+    },
+    {
+      "id": "ko",
+      "name": "Korean",
+      "code": "ko"
+    }
   ],
   "voices": [
-    { "id": "alloy", "name": "Alloy", "tag": "Premium", "language": "en" },
-    { "id": "echo", "name": "Echo", "tag": "Standard", "language": "en" },
-    { "id": "fable", "name": "Fable", "tag": "Premium", "language": "en" },
-    { "id": "onyx", "name": "Onyx", "tag": "Standard", "language": "en" },
-    { "id": "nova", "name": "Nova", "tag": "Premium", "language": "en" },
-    { "id": "shimmer", "name": "Shimmer", "tag": "Standard", "language": "en" }
+    {
+      "id": "alloy",
+      "name": "Alloy",
+      "tag": "Premium",
+      "language": "en"
+    },
+    {
+      "id": "echo",
+      "name": "Echo",
+      "tag": "Standard",
+      "language": "en"
+    },
+    {
+      "id": "fable",
+      "name": "Fable",
+      "tag": "Premium",
+      "language": "en"
+    },
+    {
+      "id": "onyx",
+      "name": "Onyx",
+      "tag": "Standard",
+      "language": "en"
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "tag": "Premium",
+      "language": "en"
+    },
+    {
+      "id": "shimmer",
+      "name": "Shimmer",
+      "tag": "Standard",
+      "language": "en"
+    }
   ],
   "prompts": [
-    { "id": "default", "name": "Default Prompt", "description": "General-purpose prompt" },
-    { "id": "sales", "name": "Sales Prompt", "description": "Optimized for sales" },
-    { "id": "support", "name": "Support Prompt", "description": "Optimized for support" },
-    { "id": "custom", "name": "Custom Prompt", "description": "Build your own" }
+    {
+      "id": "default",
+      "name": "Default Prompt",
+      "description": "General-purpose prompt"
+    },
+    {
+      "id": "sales",
+      "name": "Sales Prompt",
+      "description": "Optimized for sales"
+    },
+    {
+      "id": "support",
+      "name": "Support Prompt",
+      "description": "Optimized for support"
+    },
+    {
+      "id": "custom",
+      "name": "Custom Prompt",
+      "description": "Build your own"
+    }
   ],
   "models": [
-    { "id": "pro", "name": "Pro", "description": "Highest quality, lowest latency" },
-    { "id": "standard", "name": "Standard", "description": "Balanced quality and cost" },
-    { "id": "flex", "name": "Flex", "description": "Cost-effective for high volume" }
+    {
+      "id": "pro",
+      "name": "Pro",
+      "description": "Highest quality, lowest latency"
+    },
+    {
+      "id": "standard",
+      "name": "Standard",
+      "description": "Balanced quality and cost"
+    },
+    {
+      "id": "flex",
+      "name": "Flex",
+      "description": "Cost-effective for high volume"
+    }
   ],
-  "agents": [],
-  "attachments": []
+  "agents": [
+    {
+      "name": "bego",
+      "description": "a desc",
+      "language": "fr",
+      "voiceId": "fable",
+      "promptId": "sales",
+      "modelId": "standard",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "",
+      "serviceDescription": "",
+      "attachments": [
+        28
+      ],
+      "tools": {
+        "allowHangUp": true,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "id": 1
+    },
+    {
+      "name": "",
+      "description": "",
+      "language": "",
+      "voiceId": "",
+      "promptId": "",
+      "modelId": "",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "",
+      "serviceDescription": "",
+      "attachments": [],
+      "tools": {
+        "allowHangUp": true,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "id": 2
+    },
+    {
+      "name": "hr assistant",
+      "description": "a desc",
+      "language": "es",
+      "voiceId": "fable",
+      "promptId": "sales",
+      "modelId": "",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "",
+      "serviceDescription": "",
+      "attachments": [
+        33
+      ],
+      "tools": {
+        "allowHangUp": true,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "id": 3
+    },
+    {
+      "name": "",
+      "description": "",
+      "language": "",
+      "voiceId": "",
+      "promptId": "",
+      "modelId": "",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "",
+      "serviceDescription": "",
+      "attachments": [],
+      "tools": {
+        "allowHangUp": true,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "id": 4
+    },
+    {
+      "name": "evnvke",
+      "description": "hgcdvpp",
+      "language": "fr",
+      "voiceId": "alloy",
+      "promptId": "default",
+      "modelId": "",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "",
+      "serviceDescription": "",
+      "attachments": [
+        34
+      ],
+      "tools": {
+        "allowHangUp": true,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "id": 5
+    },
+    {
+      "name": "",
+      "description": "",
+      "language": "",
+      "voiceId": "",
+      "promptId": "",
+      "modelId": "",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "",
+      "serviceDescription": "",
+      "attachments": [],
+      "tools": {
+        "allowHangUp": true,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "id": 6
+    },
+    {
+      "name": "HR Assistant",
+      "description": "a desc",
+      "language": "ar",
+      "voiceId": "echo",
+      "promptId": "support",
+      "modelId": "",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "",
+      "serviceDescription": "",
+      "attachments": [
+        35
+      ],
+      "tools": {
+        "allowHangUp": true,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "id": 7
+    },
+    {
+      "name": "begoo",
+      "description": "a desc",
+      "language": "ar",
+      "voiceId": "alloy",
+      "promptId": "support",
+      "modelId": "standard",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "",
+      "serviceDescription": "",
+      "attachments": [
+        39
+      ],
+      "tools": {
+        "allowHangUp": true,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "id": 8
+    },
+    {
+      "name": "",
+      "description": "nnnn",
+      "language": "",
+      "voiceId": "",
+      "promptId": "",
+      "modelId": "",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "",
+      "serviceDescription": "",
+      "attachments": [],
+      "tools": {
+        "allowHangUp": true,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "id": 9
+    },
+    {
+      "name": "يي",
+      "description": "يي",
+      "language": "fr",
+      "voiceId": "echo",
+      "promptId": "sales",
+      "modelId": "standard",
+      "latency": 0.5,
+      "speed": 100,
+      "callScript": "",
+      "serviceDescription": "",
+      "attachments": [
+        "mock-id"
+      ],
+      "tools": {
+        "allowHangUp": true,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "id": 10
+    },
+    {
+      "name": "يبب",
+      "description": "يي",
+      "language": "es",
+      "voiceId": "echo",
+      "promptId": "sales",
+      "modelId": "flex",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "",
+      "serviceDescription": "",
+      "attachments": [],
+      "tools": {
+        "allowHangUp": true,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "id": 11
+    },
+    {
+      "name": "evnvke",
+      "description": "",
+      "language": "fr",
+      "voiceId": "echo",
+      "promptId": "sales",
+      "modelId": "standard",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "",
+      "serviceDescription": "",
+      "attachments": [
+        40
+      ],
+      "tools": {
+        "allowHangUp": true,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "id": 12
+    },
+    {
+      "name": "",
+      "description": "",
+      "language": "ar",
+      "voiceId": "",
+      "promptId": "",
+      "modelId": "",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "",
+      "serviceDescription": "",
+      "attachments": [],
+      "tools": {
+        "allowHangUp": true,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "id": 13
+    },
+    {
+      "name": "",
+      "description": "",
+      "language": "fr",
+      "voiceId": "",
+      "promptId": "",
+      "modelId": "",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "",
+      "serviceDescription": "",
+      "attachments": [],
+      "tools": {
+        "allowHangUp": true,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "id": 14
+    }
+  ],
+  "attachments": [
+    {
+      "key": "75b32f5b-17da-440d-a1a4-4d5583c288a1",
+      "fileName": "Begad_Elashry_Cv.pdf",
+      "fileSize": 119709,
+      "mimeType": "application/pdf",
+      "id": 1
+    },
+    {
+      "key": "775b3121-47a9-43e5-9ccb-7305fac2eebc",
+      "fileName": "you-don-t-know-js.pdf",
+      "fileSize": 5250469,
+      "mimeType": "application/pdf",
+      "id": 2
+    },
+    {
+      "key": "d69bf448-f433-4214-b3cc-920f1e1f772d",
+      "fileName": "Reactjs improvements .pdf",
+      "fileSize": 15577522,
+      "mimeType": "application/pdf",
+      "id": 3
+    },
+    {
+      "key": "ae29f714-6f99-440e-b66d-8869b857274f",
+      "fileName": "Reactjs improvements .pdf",
+      "fileSize": 15577522,
+      "mimeType": "application/pdf",
+      "id": 4
+    },
+    {
+      "key": "b8aa582e-af24-42e3-87af-4a5db62dd7d1",
+      "fileName": "Begad_Elashry_Cv.pdf",
+      "fileSize": 119709,
+      "mimeType": "application/pdf",
+      "id": 5
+    },
+    {
+      "key": "2327b524-3371-4e43-be56-36e00b5e8d4a",
+      "fileName": "Reactjs improvements .pdf",
+      "fileSize": 15577522,
+      "mimeType": "application/pdf",
+      "id": 6
+    },
+    {
+      "key": "b1c53680-1ee4-4c9b-ac67-25abd7a2a7c7",
+      "fileName": "Begad_Elashry_Cv.pdf",
+      "fileSize": 119709,
+      "mimeType": "application/pdf",
+      "id": 7
+    },
+    {
+      "key": "fa657564-2bae-4242-8f51-41960f5e9dfe",
+      "fileName": "TOP REACT.JS Interview Questions.pdf",
+      "fileSize": 277161,
+      "mimeType": "application/pdf",
+      "id": 8
+    },
+    {
+      "key": "52965149-5218-4f2e-9271-e826cf4566dc",
+      "fileName": "Reactjs improvements .pdf",
+      "fileSize": 15577522,
+      "mimeType": "application/pdf",
+      "id": 9
+    },
+    {
+      "key": "cb2baacd-f929-44cf-bb2a-972eceba75c2",
+      "fileName": "Reactjs improvements .pdf",
+      "fileSize": 15577522,
+      "mimeType": "application/pdf",
+      "id": 10
+    },
+    {
+      "key": "7d3b9804-d800-4e11-a1e0-ef8f269d8a2b",
+      "fileName": "Begad_Elashry_Cv.pdf",
+      "fileSize": 119709,
+      "mimeType": "application/pdf",
+      "id": 11
+    },
+    {
+      "key": "aca0d8f9-d8ea-4a75-9f6c-43bb1dbb5c40",
+      "fileName": "Reactjs improvements .pdf",
+      "fileSize": 15577522,
+      "mimeType": "application/pdf",
+      "id": 12
+    },
+    {
+      "key": "9b0d6c40-f7bf-4980-a7c4-46fceb95b9d3",
+      "fileName": "you-don-t-know-js.pdf",
+      "fileSize": 5250469,
+      "mimeType": "application/pdf",
+      "id": 13
+    },
+    {
+      "key": "102b799b-1c7a-4484-a2bb-5d505252d4a2",
+      "fileName": "Reactjs improvements .pdf",
+      "fileSize": 15577522,
+      "mimeType": "application/pdf",
+      "id": 14
+    },
+    {
+      "key": "28a2d75f-d9e0-452b-a396-3deffc910ba2",
+      "fileName": "TOP REACT.JS Interview Questions.pdf",
+      "fileSize": 277161,
+      "mimeType": "application/pdf",
+      "id": 15
+    },
+    {
+      "key": "f76da8b5-384d-4916-b401-2b1864c7868a",
+      "fileName": "_OceanofPDF.com_You_Dont_Know_JS_Yet_-_Kyle_Simpson.pdf",
+      "fileSize": 1421584,
+      "mimeType": "application/pdf",
+      "id": 16
+    },
+    {
+      "key": "ae4d84ea-5ff0-4224-9694-d689c9b0d9c5",
+      "fileName": "you-don-t-know-js.pdf",
+      "fileSize": 5250469,
+      "mimeType": "application/pdf",
+      "id": 17
+    },
+    {
+      "key": "7cee9346-d8ba-4444-89b1-761e883dfca7",
+      "fileName": "_OceanofPDF.com_You_Dont_Know_JS_Yet_-_Kyle_Simpson.pdf",
+      "fileSize": 1421584,
+      "mimeType": "application/pdf",
+      "id": 18
+    },
+    {
+      "key": "2c101e03-193e-44e8-b0da-157c69444e33",
+      "fileName": "Begad_Elashry_Cv.pdf",
+      "fileSize": 119709,
+      "mimeType": "application/pdf",
+      "id": 19
+    },
+    {
+      "key": "bcd9db1f-0ae0-49dc-b0d7-9e8dd3a3b4ac",
+      "fileName": "Reactjs improvements .pdf",
+      "fileSize": 15577522,
+      "mimeType": "application/pdf",
+      "id": 20
+    },
+    {
+      "key": "6b6ef865-1566-4434-916d-5da99964b5b7",
+      "fileName": "TOP REACT.JS Interview Questions.pdf",
+      "fileSize": 277161,
+      "mimeType": "application/pdf",
+      "id": 21
+    },
+    {
+      "key": "a60fba21-1ce3-4014-9f61-9921929087a7",
+      "fileName": "you-don-t-know-js.pdf",
+      "fileSize": 5250469,
+      "mimeType": "application/pdf",
+      "id": 22
+    },
+    {
+      "key": "b13f38ba-c249-4f19-b86d-e8a6cc3425b8",
+      "fileName": "Reactjs improvements .pdf",
+      "fileSize": 15577522,
+      "mimeType": "application/pdf",
+      "id": 23
+    },
+    {
+      "key": "89c1ff8f-9996-4a69-a405-8d8578037785",
+      "fileName": "_OceanofPDF.com_You_Dont_Know_JS_Yet_-_Kyle_Simpson.pdf",
+      "fileSize": 1421584,
+      "mimeType": "application/pdf",
+      "id": 24
+    },
+    {
+      "key": "1459f430-e21d-4d59-adec-e7ee43d8c272",
+      "fileName": "Reactjs improvements .pdf",
+      "fileSize": 15577522,
+      "mimeType": "application/pdf",
+      "id": 25
+    },
+    {
+      "key": "52c4198a-b08a-42ee-8cf0-7341c67d9eed",
+      "fileName": "TOP REACT.JS Interview Questions.pdf",
+      "fileSize": 277161,
+      "mimeType": "application/pdf",
+      "id": 26
+    },
+    {
+      "key": "e0dd18aa-4cd0-4a35-854b-6dfe746b7fc3",
+      "fileName": "you-don-t-know-js.pdf",
+      "fileSize": 5250469,
+      "mimeType": "application/pdf",
+      "id": 27
+    },
+    {
+      "key": "2ef0114e-38e8-44ea-bf2b-d7c13a2cd73a",
+      "fileName": "Begad_Elashry_Cv.pdf",
+      "fileSize": 119709,
+      "mimeType": "application/pdf",
+      "id": 28
+    },
+    {
+      "key": "05caddfa-e86c-4577-863a-58d11638b888",
+      "fileName": "Begad_Elashry_Cv.pdf",
+      "fileSize": 119709,
+      "mimeType": "application/pdf",
+      "id": 29
+    },
+    {
+      "key": "4a81fbbc-8074-4e6b-a043-3de9ee09b4d3",
+      "fileName": "Chatly.docx",
+      "fileSize": 15384,
+      "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "id": 30
+    },
+    {
+      "key": "c5f5f7cd-4fc4-440b-b528-f6c4a5b8424c",
+      "fileName": "Begad_Elashry_Cv.pdf",
+      "fileSize": 119709,
+      "mimeType": "application/pdf",
+      "id": 31
+    },
+    {
+      "key": "035e1c9b-ac30-4556-9f00-bfc202f50878",
+      "fileName": "Searching for a Job.docx",
+      "fileSize": 15608,
+      "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "id": 32
+    },
+    {
+      "key": "62d39cc4-4e2b-4c89-8c45-82d77ba88413",
+      "fileName": "Begad_Elashry_Cv.pdf",
+      "fileSize": 119709,
+      "mimeType": "application/pdf",
+      "id": 33
+    },
+    {
+      "key": "ad7e8691-a7a2-43cf-8bcb-78d7dd0564ff",
+      "fileName": "Begad_Elashry_Cv.pdf",
+      "fileSize": 119709,
+      "mimeType": "application/pdf",
+      "id": 34
+    },
+    {
+      "key": "dff9ea32-1305-417b-b5ed-178a87c8df56",
+      "fileName": "Begad_Elashry_Cv.pdf",
+      "fileSize": 119709,
+      "mimeType": "application/pdf",
+      "id": 35
+    },
+    {
+      "key": "4b35433a-79c0-4200-b25a-09de1704b741",
+      "fileName": "Begad_Elashry_Cv.pdf",
+      "fileSize": 119709,
+      "mimeType": "application/pdf",
+      "id": 36
+    },
+    {
+      "key": "8168b541-93d9-4f73-8b18-5302c6e7a045",
+      "fileName": "Begad_Elashry_Cv.pdf",
+      "fileSize": 119709,
+      "mimeType": "application/pdf",
+      "id": 37
+    },
+    {
+      "key": "ec513008-c566-4ca5-b85c-2154c8d5d2c3",
+      "fileName": "Searching for a Job.docx",
+      "fileSize": 15608,
+      "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "id": 38
+    },
+    {
+      "key": "8e97257f-53f4-43cb-91cb-b29f26388949",
+      "fileName": "Begad_Elashry_Cv.pdf",
+      "fileSize": 119709,
+      "mimeType": "application/pdf",
+      "id": 39
+    },
+    {
+      "key": "23ee0fd2-25be-4c5f-bc6e-ce424dee6ff0",
+      "fileName": "Begad_Elashry_Cv.pdf",
+      "fileSize": 119709,
+      "mimeType": "application/pdf",
+      "id": 40
+    },
+    {
+      "key": "75da9e0e-5410-4f6b-af2c-2ea6dd865c64",
+      "fileName": "Begad_Elashry_Cv.pdf",
+      "fileSize": 119709,
+      "mimeType": "application/pdf",
+      "id": 41
+    }
+  ]
 }

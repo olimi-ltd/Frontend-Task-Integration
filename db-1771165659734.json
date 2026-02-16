@@ -1,0 +1,204 @@
+{
+  "languages": [
+    {
+      "id": "en",
+      "name": "English",
+      "code": "en"
+    },
+    {
+      "id": "ar",
+      "name": "Arabic",
+      "code": "ar"
+    },
+    {
+      "id": "fr",
+      "name": "French",
+      "code": "fr"
+    },
+    {
+      "id": "es",
+      "name": "Spanish",
+      "code": "es"
+    },
+    {
+      "id": "de",
+      "name": "German",
+      "code": "de"
+    },
+    {
+      "id": "it",
+      "name": "Italian",
+      "code": "it"
+    },
+    {
+      "id": "pt",
+      "name": "Portuguese",
+      "code": "pt"
+    },
+    {
+      "id": "zh",
+      "name": "Chinese",
+      "code": "zh"
+    },
+    {
+      "id": "ja",
+      "name": "Japanese",
+      "code": "ja"
+    },
+    {
+      "id": "ko",
+      "name": "Korean",
+      "code": "ko"
+    }
+  ],
+  "voices": [
+    {
+      "id": "alloy",
+      "name": "Alloy",
+      "tag": "Premium",
+      "language": "en"
+    },
+    {
+      "id": "echo",
+      "name": "Echo",
+      "tag": "Standard",
+      "language": "en"
+    },
+    {
+      "id": "fable",
+      "name": "Fable",
+      "tag": "Premium",
+      "language": "en"
+    },
+    {
+      "id": "onyx",
+      "name": "Onyx",
+      "tag": "Standard",
+      "language": "en"
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "tag": "Premium",
+      "language": "en"
+    },
+    {
+      "id": "shimmer",
+      "name": "Shimmer",
+      "tag": "Standard",
+      "language": "en"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "default",
+      "name": "Default Prompt",
+      "description": "General-purpose prompt"
+    },
+    {
+      "id": "sales",
+      "name": "Sales Prompt",
+      "description": "Optimized for sales"
+    },
+    {
+      "id": "support",
+      "name": "Support Prompt",
+      "description": "Optimized for support"
+    },
+    {
+      "id": "custom",
+      "name": "Custom Prompt",
+      "description": "Build your own"
+    }
+  ],
+  "models": [
+    {
+      "id": "pro",
+      "name": "Pro",
+      "description": "Highest quality, lowest latency"
+    },
+    {
+      "id": "standard",
+      "name": "Standard",
+      "description": "Balanced quality and cost"
+    },
+    {
+      "id": "flex",
+      "name": "Flex",
+      "description": "Cost-effective for high volume"
+    }
+  ],
+  "agents": [],
+  "attachments": [
+    {
+      "key": "75b32f5b-17da-440d-a1a4-4d5583c288a1",
+      "fileName": "Begad_Elashry_Cv.pdf",
+      "fileSize": 119709,
+      "mimeType": "application/pdf",
+      "id": 1
+    },
+    {
+      "key": "775b3121-47a9-43e5-9ccb-7305fac2eebc",
+      "fileName": "you-don-t-know-js.pdf",
+      "fileSize": 5250469,
+      "mimeType": "application/pdf",
+      "id": 2
+    },
+    {
+      "key": "d69bf448-f433-4214-b3cc-920f1e1f772d",
+      "fileName": "Reactjs improvements .pdf",
+      "fileSize": 15577522,
+      "mimeType": "application/pdf",
+      "id": 3
+    },
+    {
+      "key": "ae29f714-6f99-440e-b66d-8869b857274f",
+      "fileName": "Reactjs improvements .pdf",
+      "fileSize": 15577522,
+      "mimeType": "application/pdf",
+      "id": 4
+    },
+    {
+      "key": "b8aa582e-af24-42e3-87af-4a5db62dd7d1",
+      "fileName": "Begad_Elashry_Cv.pdf",
+      "fileSize": 119709,
+      "mimeType": "application/pdf",
+      "id": 5
+    },
+    {
+      "key": "2327b524-3371-4e43-be56-36e00b5e8d4a",
+      "fileName": "Reactjs improvements .pdf",
+      "fileSize": 15577522,
+      "mimeType": "application/pdf",
+      "id": 6
+    },
+    {
+      "key": "b1c53680-1ee4-4c9b-ac67-25abd7a2a7c7",
+      "fileName": "Begad_Elashry_Cv.pdf",
+      "fileSize": 119709,
+      "mimeType": "application/pdf",
+      "id": 7
+    },
+    {
+      "key": "fa657564-2bae-4242-8f51-41960f5e9dfe",
+      "fileName": "TOP REACT.JS Interview Questions.pdf",
+      "fileSize": 277161,
+      "mimeType": "application/pdf",
+      "id": 8
+    },
+    {
+      "key": "52965149-5218-4f2e-9271-e826cf4566dc",
+      "fileName": "Reactjs improvements .pdf",
+      "fileSize": 15577522,
+      "mimeType": "application/pdf",
+      "id": 9
+    },
+    {
+      "key": "cb2baacd-f929-44cf-bb2a-972eceba75c2",
+      "fileName": "Reactjs improvements .pdf",
+      "fileSize": 15577522,
+      "mimeType": "application/pdf",
+      "id": 10
+    }
+  ]
+}
