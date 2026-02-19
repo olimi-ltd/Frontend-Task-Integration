@@ -1,8 +1,12 @@
-import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
+import {
+  SidebarProvider,
+  SidebarInset,
+  SidebarTrigger,
+} from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import { Separator } from "@/components/ui/separator";
 import { DynamicBreadcrumb } from "@/components/dynamic-breadcrumb";
-
+import { Toaster } from "react-hot-toast";
 export default function DashboardLayout({
   children,
 }: {
@@ -22,6 +26,13 @@ export default function DashboardLayout({
             <DynamicBreadcrumb />
           </div>
         </header>
+        <Toaster
+          position="top-right"
+          reverseOrder={false}
+          toastOptions={{
+            duration: 2000,
+          }}
+        />
         {children}
       </SidebarInset>
     </SidebarProvider>
